@@ -1,0 +1,500 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width,initial-scale=1" />
+<title>Pequeños Emprendedores — Plataforma</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;700&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --bg:#f6f7fb; --card:#ffffff; --muted:#6b7280;
+    --accent:#0f4c81; --accent-2:#f97316; --success:#10b981;
+    --danger:#ef4444; --glass: rgba(255,255,255,0.7);
+    --radius:14px; --maxw:1100px;
+  }
+  *{box-sizing:border-box}
+  body{
+    margin:0; font-family:Inter,system-ui,Segoe UI,Roboto,"Helvetica Neue",Arial;
+    background:linear-gradient(180deg,#fbfdff 0%,#f3f6fb 100%);
+    color:#0f172a; -webkit-font-smoothing:antialiased;
+    -moz-osx-font-smoothing:grayscale;
+    line-height:1.45;
+  }
+
+  /* Layout */
+  .container{max-width:var(--maxw);margin:0 auto;padding:28px;}
+  header{display:flex;align-items:center;justify-content:space-between;gap:18px;padding:18px 24px;border-radius:12px;background:linear-gradient(90deg,var(--accent),#123a66); color:white;box-shadow:0 8px 30px rgba(12,40,80,0.14)}
+  header h1{margin:0;font-size:1.25rem;font-weight:700;letter-spacing:0.4px}
+  nav{display:flex;gap:12px;align-items:center}
+  nav button{background:transparent;border:0;color:rgba(255,255,255,0.95);padding:8px 12px;border-radius:8px;font-weight:600;cursor:pointer;transition:all .18s}
+  nav button:hover{background:rgba(255,255,255,0.06)}
+  .hero{display:grid;grid-template-columns:1fr 420px;gap:28px;align-items:center;margin-top:26px}
+  .hero .lead{background:var(--card);padding:28px;border-radius:var(--radius);box-shadow:0 10px 30px rgba(10,20,40,0.06)}
+  .hero h2{margin:0 0 12px;font-size:1.6rem;color:var(--accent)}
+  .hero p{margin:0;color:var(--muted)}
+  .hero .cta{display:flex;gap:10px;margin-top:18px}
+  .btn{background:var(--accent);color:white;border:0;padding:10px 14px;border-radius:10px;font-weight:700;cursor:pointer}
+  .btn.secondary{background:transparent;color:var(--accent);border:1px solid rgba(15,76,129,0.12)}
+
+  .card{background:var(--card);padding:20px;border-radius:12px;box-shadow:0 8px 28px rgba(16,24,40,0.06)}
+  .grid-3{display:grid;grid-template-columns:repeat(3,1fr);gap:18px;margin-top:20px}
+  .course h3{margin:0 0 8px;color:var(--accent)}
+  .muted{color:var(--muted);font-size:0.95rem}
+
+  /* Sections */
+  section{margin-top:32px;padding-bottom:18px}
+  .section-title{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-bottom:12px}
+  .section-title h2{margin:0;color:var(--accent)}
+  .about p{margin:8px 0;color:var(--muted)}
+
+  /* Contact form */
+  form{display:grid;gap:12px}
+  label{font-weight:600;color:#0f172a}
+  input[type=text],input[type=email],textarea,select,input[type=number]{
+    width:100%;padding:10px;border-radius:10px;border:1px solid #e6e9ef;background:#fff; font-size:0.95rem
+  }
+  textarea{min-height:110px;resize:vertical}
+  .row{display:flex;gap:12px}
+  .row .col{flex:1}
+
+  /* Donation area */
+  .donation {display:grid;grid-template-columns:1fr 420px;gap:18px;align-items:start}
+  .donation .info{padding:18px;border-radius:12px;background:linear-gradient(180deg,#ffffff,#fbfcff);box-shadow:0 8px 30px rgba(10,20,40,0.06)}
+  .donation .quiz{padding:18px;border-radius:12px;background:linear-gradient(180deg,#fff,#fbfdff);box-shadow:0 8px 30px rgba(10,20,40,0.06)}
+  .note{background:#fffbe8;border-left:4px solid var(--accent-2);padding:12px;border-radius:8px;color:#6b4b2b}
+
+  /* Table of resources */
+  .resources{display:grid;gap:12px}
+  .resource{display:flex;gap:12px;align-items:flex-start;padding:12px;border-radius:10px;background:#fff}
+  .resource h4{margin:0;color:var(--accent)}
+  .small{font-size:0.9rem;color:var(--muted)}
+
+  /* footer */
+  footer{margin-top:36px;padding:22px 0;text-align:center;color:var(--muted);font-size:0.95rem}
+
+  /* Responsive */
+  @media (max-width:980px){
+    .hero{grid-template-columns:1fr}
+    .donation{grid-template-columns:1fr}
+    .grid-3{grid-template-columns:repeat(2,1fr)}
+  }
+  @media (max-width:640px){
+    .grid-3{grid-template-columns:1fr}
+    nav{flex-wrap:wrap}
+  }
+
+  /* Visual helpers and form result */
+  .success{border-left:4px solid var(--success);padding:10px;background:#f0fdf7;color:#064e3b;border-radius:8px}
+  .danger{border-left:4px solid var(--danger);padding:10px;background:#fff5f5;color:#7f1d1d;border-radius:8px}
+  .hidden{display:none}
+  .muted-sm{color:var(--muted);font-size:0.88rem}
+  .progress{height:8px;background:#eef2f5;border-radius:6px;overflow:hidden}
+  .progress > i{display:block;height:100%;background:linear-gradient(90deg,var(--accent),#2a9bd6);width:0%}
+  .kpi{display:flex;gap:12px}
+  .kpi .box{background:#fff;padding:12px;border-radius:10px;flex:1;text-align:center}
+</style>
+</head>
+<body>
+
+<div class="container">
+
+  <!-- HEADER -->
+  <header role="banner" aria-label="Cabecera principal">
+    <h1>Pequeños Emprendedores</h1>
+    <nav role="navigation" aria-label="Principal">
+      <button onclick="scrollToSection('inicio')">Inicio</button>
+      <button onclick="scrollToSection('que-es')">¿Qué es?</button>
+      <button onclick="scrollToSection('cursos')">Cursos</button>
+      <button onclick="scrollToSection('contacto')">Contacto</button>
+      <button onclick="scrollToSection('donacion')">Donación</button>
+    </nav>
+  </header>
+
+  <!-- HERO -->
+  <div id="inicio" class="hero">
+    <div class="lead card" aria-labelledby="hero-title">
+      <h2 id="hero-title">Impulsa tu proyecto con formación real y práctica</h2>
+      <p class="muted">En Pequeños Emprendedores ofrecemos guías, cursos y acompañamiento para transformar una idea en un negocio sostenible. Material creado por docentes y emprendedores con experiencia.</p>
+
+      <div class="kpi" style="margin-top:18px">
+        <div class="box">
+          <div style="font-size:1.2rem;font-weight:700">+120</div>
+          <div class="muted-sm">Alumnos formados</div>
+        </div>
+        <div class="box">
+          <div style="font-size:1.2rem;font-weight:700">8</div>
+          <div class="muted-sm">Cursos disponibles</div>
+        </div>
+        <div class="box">
+          <div style="font-size:1.2rem;font-weight:700">95%</div>
+          <div class="muted-sm">Satisfacción</div>
+        </div>
+      </div>
+
+      <div class="cta">
+        <button class="btn" onclick="scrollToSection('cursos')">Explorar cursos</button>
+        <button class="btn secondary" onclick="scrollToSection('donacion')">Información donación</button>
+      </div>
+    </div>
+
+    <aside class="card" aria-label="Sobre nosotros">
+      <h3 style="margin-top:0;color:var(--accent)">¿Por qué elegirnos?</h3>
+      <p class="muted">Programas cortos, prácticos y actualizados. Enfoque en resultados: planificación, validación, ventas y finanzas. Recursos descargables y mentores.</p>
+
+      <div style="margin-top:12px">
+        <div class="muted-sm">Nivel de formación</div>
+        <div class="progress" aria-hidden="true"><i style="width:86%"></i></div>
+      </div>
+    </aside>
+  </div>
+
+  <!-- WHAT IS -->
+  <section id="que-es" class="card">
+    <div class="section-title"><h2>¿Qué es un emprendimiento?</h2></div>
+    <div class="about">
+      <p class="muted">Un <strong>emprendimiento</strong> es la materialización de una idea orientada a generar valor a clientes mediante un producto o servicio. Implica identificar una necesidad, diseñar una solución viable y construir un modelo de negocio sostenible.</p>
+
+      <h4 style="margin-top:12px;color:var(--accent)">Fases del emprendimiento</h4>
+      <ol>
+        <li><strong>Ideación:</strong> explorar problemas y oportunidades.</li>
+        <li><strong>Validación:</strong> experimentar con clientes reales.</li>
+        <li><strong>Construcción:</strong> desarrollar un producto mínimo viable.</li>
+        <li><strong>Crecimiento:</strong> escalar y optimizar operaciones.</li>
+      </ol>
+
+      <h4 style="margin-top:12px;color:var(--accent)">Competencias clave</h4>
+      <p class="muted">Gestión del tiempo, comprensión del cliente, finanzas básicas, marketing digital y resiliencia. Además, la capacidad de aprender rápidamente de los errores es crítica.</p>
+    </div>
+  </section>
+
+  <!-- COURSES -->
+  <section id="cursos">
+    <div class="section-title"><h2>Cursos y programas</h2></div>
+    <div class="grid-3">
+      <div class="card course">
+        <h3>Cómo iniciar tu primer negocio</h3>
+        <p class="muted">Desde la idea hasta el lanzamiento: modelos de negocio, primer prototipo y ventas iniciales.</p>
+        <div style="display:flex;gap:8px;margin-top:12px">
+          <button class="btn" onclick="openCourse('primer-negocio')">Ver programa</button>
+          <button class="btn secondary" onclick="enroll('Cómo iniciar tu primer negocio')">Inscribirme</button>
+        </div>
+      </div>
+
+      <div class="card course">
+        <h3>Finanzas para emprendedores</h3>
+        <p class="muted">Control financiero, flujo de caja y herramientas para tomar decisiones informadas.</p>
+        <div style="display:flex;gap:8px;margin-top:12px">
+          <button class="btn" onclick="openCourse('finanzas')">Ver programa</button>
+          <button class="btn secondary" onclick="enroll('Finanzas para emprendedores')">Inscribirme</button>
+        </div>
+      </div>
+
+      <div class="card course">
+        <h3>Marketing y ventas</h3>
+        <p class="muted">Estrategias digitales, posicionamiento y embudos de conversión.</p>
+        <div style="display:flex;gap:8px;margin-top:12px">
+          <button class="btn" onclick="openCourse('marketing')">Ver programa</button>
+          <button class="btn secondary" onclick="enroll('Marketing y ventas')">Inscribirme</button>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- CONTACT -->
+  <section id="contacto" class="card">
+    <div class="section-title"><h2>Contacto</h2></div>
+    <form id="contactForm" onsubmit="return submitContact(event)" novalidate>
+      <div class="row">
+        <div class="col"><label for="cname">Nombre</label><input id="cname" name="name" type="text" required placeholder="Tu nombre completo"></div>
+        <div class="col"><label for="cemail">Correo</label><input id="cemail" name="email" type="email" required placeholder="tu@correo.com"></div>
+      </div>
+      <label for="cmsg">Mensaje</label>
+      <textarea id="cmsg" name="message" placeholder="¿En qué te podemos ayudar?" required></textarea>
+      <div style="display:flex;gap:12px;align-items:center">
+        <button class="btn" type="submit">Enviar</button>
+        <div id="contactResult" class="muted-sm"></div>
+      </div>
+    </form>
+  </section>
+
+  <!-- DONATION -->
+  <section id="donacion" class="card">
+    <div class="section-title"><h2>Donación de Sangre — Información y cuestionario</h2></div>
+    <div class="donation" aria-labelledby="donation-title">
+      <div class="info">
+        <h3 id="donation-title" style="color:var(--accent)">Por qué donar sangre</h3>
+        <p class="muted">La donación de sangre es fundamental para la atención de emergencias, cirugías y tratamientos crónicos. Una sola donación puede salvar hasta tres vidas.</p>
+
+        <h4 style="margin-top:12px;color:var(--accent)">Importancia de conocer tu tipo de sangre</h4>
+        <p class="muted">Conocer tu tipo y factor Rh es importante para transfusiones seguras y para donar de forma segura cuando seas requerido. Además, en situaciones críticas, el conocimiento rápido del tipo facilita la atención.</p>
+
+        <div class="note" style="margin-top:12px">
+          <strong>Nota:</strong> Este cuestionario es de carácter informativo. Solo un profesional de salud puede determinar tu aptitud final para donar.
+        </div>
+
+        <h4 style="margin-top:16px;color:var(--accent)">Requisitos generales (resumen)</h4>
+        <ul class="muted">
+          <li>Edad: 18 a 65 años (varía por país).</li>
+          <li>Peso mínimo: 50 kg.</li>
+          <li>No presentar signos de infección reciente ni enfermedades transmisibles.</li>
+          <li>No haber recibido transfusiones recientemente o realizado tatuajes en periodo prohibido.</li>
+        </ul>
+
+        <div style="margin-top:14px" class="resources">
+          <div class="resource">
+            <div style="flex:1">
+              <h4>Guía rápida</h4>
+              <p class="small">Prepárate con hidratación y alimento. Evita alcohol 24 horas antes.</p>
+            </div>
+          </div>
+          <div class="resource">
+            <div style="flex:1">
+              <h4>Compatibilidad</h4>
+              <p class="small">O- es donante universal; AB+ receptor universal. El factor Rh (+/-) también importa.</p>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Quiz Complejo -->
+      <aside class="quiz">
+        <h3 style="margin-top:0;color:var(--accent)">Cuestionario de preselección</h3>
+        <form id="donationForm" onsubmit="return submitDonation(event)">
+          <!-- personal -->
+          <label>Nombre completo</label>
+          <input name="name" type="text" required>
+
+          <div class="row">
+            <div class="col">
+              <label>Edad</label>
+              <input name="age" type="number" min="0" max="120" required>
+            </div>
+            <div class="col">
+              <label>Peso (kg)</label>
+              <input name="weight" type="number" min="0" step="0.1" required>
+            </div>
+          </div>
+
+          <label>Sexo</label>
+          <select name="sex" required>
+            <option value="">Selecciona</option>
+            <option value="M">Masculino</option>
+            <option value="F">Femenino</option>
+            <option value="O">Otro / Prefiero no decir</option>
+          </select>
+
+          <label>¿Conoces tu tipo de sangre?</label>
+          <select name="blood_type" id="blood_type">
+            <option value="">No</option>
+            <option value="A+">A+</option>
+            <option value="A-">A-</option>
+            <option value="B+">B+</option>
+            <option value="B-">B-</option>
+            <option value="AB+">AB+</option>
+            <option value="AB-">AB-</option>
+            <option value="O+">O+</option>
+            <option value="O-">O-</option>
+          </select>
+
+          <hr style="margin:12px 0;border:none;border-top:1px solid #eee">
+
+          <!-- health questions (yes/no) -->
+          <label>¿Tienes alguna de estas condiciones actualmente?</label>
+          <div style="display:grid;gap:8px;margin-top:8px">
+            <label><input type="checkbox" name="conds[]" value="heart"> Enfermedad cardíaca</label>
+            <label><input type="checkbox" name="conds[]" value="cancer"> Cáncer activo</label>
+            <label><input type="checkbox" name="conds[]" value="hep"> Hepatitis B o C</label>
+            <label><input type="checkbox" name="conds[]" value="hiv"> VIH/SIDA</label>
+            <label><input type="checkbox" name="conds[]" value="bleeding"> Trastornos de coagulación</label>
+          </div>
+
+          <label style="margin-top:10px">¿Has tenido enfermedad infecciosa (gripe, COVID, etc.) en las últimas 4 semanas?</label>
+          <select name="recent_infect" required>
+            <option value="">Selecciona</option><option value="no">No</option><option value="yes">Sí</option>
+          </select>
+
+          <label style="margin-top:10px">¿Has recibido transfusión sanguínea en los últimos 12 meses?</label>
+          <select name="transfusion" required>
+            <option value="">Selecciona</option><option value="no">No</option><option value="yes">Sí</option>
+          </select>
+
+          <label style="margin-top:10px">¿Has tenido tatuajes, piercings o acupuntura en los últimos 6 meses?</label>
+          <select name="tattoos" required>
+            <option value="">Selecciona</option><option value="no">No</option><option value="yes">Sí</option>
+          </select>
+
+          <label style="margin-top:10px">¿Has viajado a zonas de riesgo de malaria o enfermedades tropicales en los últimos 6 meses?</label>
+          <select name="travel" required>
+            <option value="">Selecciona</option><option value="no">No</option><option value="yes">Sí</option>
+          </select>
+
+          <label style="margin-top:10px">¿Has consumido medicamentos antibióticos o tratamientos inmunosupresores en las últimas 2 semanas?</label>
+          <select name="meds" required>
+            <option value="">Selecciona</option><option value="no">No</option><option value="yes">Sí</option>
+          </select>
+
+          <label style="margin-top:10px">¿Consumes drogas intravenosas?</label>
+          <select name="ivdrugs" required>
+            <option value="">Selecciona</option><option value="no">No</option><option value="yes">Sí</option>
+          </select>
+
+          <label style="margin-top:10px">¿Eres mujer y estás embarazada o has dado a luz en los últimos 6 meses?</label>
+          <select name="pregnancy" id="pregnancy">
+            <option value="no">No</option><option value="yes">Sí</option><option value="na">No aplica</option>
+          </select>
+
+          <div id="pregnancyInfo" class="hidden muted-sm" style="margin-top:8px;padding:8px;border-radius:8px;background:#fff7f6;border-left:4px solid var(--accent-2)">
+            Si estás embarazada o diste a luz recientemente, la elegibilidad puede verse afectada. Consulta con un profesional de salud.
+          </div>
+
+          <hr style="margin:12px 0;border:none;border-top:1px solid #eee">
+
+          <label>Comentarios adicionales (opcional)</label>
+          <textarea name="comments" placeholder="Información que quieras aportar..."></textarea>
+
+          <div style="display:flex;gap:10px;align-items:center;margin-top:10px">
+            <button class="btn" type="submit">Enviar preselección</button>
+            <button type="button" class="btn secondary" onclick="resetDonation()">Limpiar</button>
+          </div>
+
+          <div id="donationResult" style="margin-top:12px" aria-live="polite"></div>
+        </form>
+      </aside>
+    </div>
+  </section>
+
+  <footer>
+    <div class="muted">Pequeños Emprendedores · Formación y recursos · © 2025</div>
+  </footer>
+
+</div>
+
+<script>
+  // Smooth scroll helper
+  function scrollToSection(id){
+    const el=document.getElementById(id);
+    if(!el) return;
+    el.scrollIntoView({behavior:'smooth',block:'start'});
+  }
+
+  // Course modal / demo behaviour
+  function openCourse(key){
+    alert('Ver programa: ' + key + '\nEn la versión final puedes ver el temario completo y módulos.');
+  }
+  function enroll(course){
+    alert('Proceso de inscripción para: ' + course + '\nContacta: cursos@pequenosemprendedores.local');
+  }
+
+  // Contact form (no server — demo send)
+  function submitContact(e){
+    e.preventDefault();
+    const name=document.getElementById('cname').value.trim();
+    const email=document.getElementById('cemail').value.trim();
+    const msg=document.getElementById('cmsg').value.trim();
+    const result=document.getElementById('contactResult');
+    if(!name || !email || !msg){ result.textContent='Completa todos los campos.'; result.style.color='red'; return false; }
+    result.textContent='Gracias — mensaje enviado (simulado). Respondemos en 48h.';
+    result.style.color='green';
+    e.target.reset();
+    return false;
+  }
+
+  // Donation questionnaire logic (client-side preselection)
+  const donationForm=document.getElementById('donationForm');
+  const pregInfo=document.getElementById('pregnancyInfo');
+  const pregnancySelect=document.getElementById('pregnancy');
+  pregnancySelect.addEventListener('change', ()=> {
+    pregInfo.classList.toggle('hidden', pregnancySelect.value!=='yes');
+  });
+
+  function resetDonation(){
+    donationForm.reset();
+    document.getElementById('donationResult').innerHTML='';
+  }
+
+  function submitDonation(e){
+    e.preventDefault();
+    const form=new FormData(donationForm);
+    // Collect core values
+    const name=form.get('name')?.trim();
+    const age=Number(form.get('age'));
+    const weight=Number(form.get('weight'));
+    const recentInfect=form.get('recent_infect');
+    const transfusion=form.get('transfusion');
+    const tattoos=form.get('tattoos');
+    const meds=form.get('meds');
+    const ivdrugs=form.get('ivdrugs');
+    const travel=form.get('travel');
+    const pregnancy=form.get('pregnancy');
+    const conds = form.getAll('conds[]');
+
+    const resultDiv=document.getElementById('donationResult');
+    resultDiv.innerHTML=''; resultDiv.className='';
+
+    // Basic rules (informative, not medical verdict)
+    let reasons=[];
+    // Age
+    if(!age || age < 18 || age > 65){
+      reasons.push('Edad fuera del rango recomendado (18–65).');
+    }
+    // Weight
+    if(!weight || weight < 50){
+      reasons.push('Peso inferior al mínimo recomendado (50 kg).');
+    }
+    // Recent infection
+    if(recentInfect==='yes') reasons.push('Infección reciente — esperar recuperación.');
+    // Transfusion
+    if(transfusion==='yes') reasons.push('Transfusión reciente — periodo de espera requerido.');
+    // Tattoos/piercings
+    if(tattoos==='yes') reasons.push('Tatuaje/piercing reciente — requiere periodo de espera.');
+    // Meds
+    if(meds==='yes') reasons.push('Medicamentos recientes — posible contraindicación.');
+    // IV drugs
+    if(ivdrugs==='yes') reasons.push('Consumo de drogas IV — contraindicación.');
+    // Travel risk
+    if(travel==='yes') reasons.push('Viaje a zona endémica — posible periodo de espera.');
+    // Serious conditions check
+    if(conds.length>0){
+      reasons.push('Condiciones de salud listadas: '+conds.join(', ')+'. Consulte con médico.');
+    }
+    // Pregnancy
+    if(pregnancy==='yes') reasons.push('Embarazo / postparto — contraindicación temporal.');
+
+    // Prepare output
+    if(reasons.length===0){
+      resultDiv.className='success';
+      resultDiv.innerHTML = `<strong>Preselección positiva</strong><p class="muted">En base a tus respuestas iniciales, no se detectaron contraindicaciones evidentes. Esto NO reemplaza una evaluación médica. Presenta este resultado al personal del centro de donación para la evaluación final.</p>`;
+    } else {
+      resultDiv.className='danger';
+      let list = '<ul style="margin:8px 0 0 16px">';
+      reasons.forEach(r=> list += `<li>${r}</li>`);
+      list += '</ul>';
+      resultDiv.innerHTML = `<strong>Preselección negativa / Requiere evaluación</strong><p class="muted">Se han detectado los siguientes puntos que podrían impedir o retrasar la donación:</p>${list}<p class="muted" style="margin-top:8px">Recomendación: consulta con el personal médico del banco de sangre para una valoración definitiva.</p>`;
+    }
+
+    // Optionally show a summary
+    const summary = {
+      name, age, weight, blood_type: form.get('blood_type'), issues: reasons.length
+    };
+    console.log('Resumen (simulado):', summary);
+
+    // In un sistema real: aquí enviarías por fetch a un endpoint seguro para guardar o enviar por mail.
+    return false;
+  }
+
+  // Small accessibility: toggles for questionnaire show
+  function mostrarCuestionario(id){
+    const el=document.getElementById(id);
+    if(!el) return;
+    el.classList.toggle('oculto');
+    el.scrollIntoView({behavior:'smooth',block:'center'});
+  }
+
+  // Initialize: ensure 'inicio' visible on load
+  document.addEventListener('DOMContentLoaded', ()=> {
+    document.getElementById('inicio').scrollIntoView();
+  });
+</script>
+</body>
+</html>
